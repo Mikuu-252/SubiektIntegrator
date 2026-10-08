@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="SubiektIntegrator/SubiektIntegrator.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SubiektIntegrator/SubiektIntegrator.csproj" Id="70e8e939-99e9-4dcc-bf2f-678e52d062ef">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
 </Solution>
