@@ -35,9 +35,13 @@ namespace SubiektIntegrator
                     Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
                     foreach (var product in products)
                     {
-                        Console.WriteLine(product.fullProductInfo());
+                        //Console.WriteLine(product.fullProductInfo());
+
+                        string productJson = product.ToJson();
+                        Console.WriteLine(productJson);
                     }
 
+                    Console.WriteLine(products.ToJson());
                 }
                 else
                 {
