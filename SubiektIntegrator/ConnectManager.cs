@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using InsERT;
 
-namespace SubiektIntegrator
+namespace SubiektIntegrator.Configuration
 {
     public class Config
     {
@@ -20,12 +20,12 @@ namespace SubiektIntegrator
         {
             return new Config
             {
-                Server = Environment.GetEnvironmentVariable("SUBIEKT_SERVER"),
-                Database = Environment.GetEnvironmentVariable("SUBIEKT_DATABASE"),
-                SqlUser = Environment.GetEnvironmentVariable("SUBIEKT_SQL_USER"),
-                SqlPassword = Environment.GetEnvironmentVariable("SUBIEKT_SQL_PASSWORD"),
-                Operator = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR"),
-                OperatorPassword = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR_PASSWORD")
+                Server = Environment.GetEnvironmentVariable("SUBIEKT_SERVER") ?? @"localhost\SQLEXPRESS",
+                Database = Environment.GetEnvironmentVariable("SUBIEKT_DATABASE") ?? "BAZA_DANYCH",
+                SqlUser = Environment.GetEnvironmentVariable("SUBIEKT_SQL_USER") ?? "sa",
+                SqlPassword = Environment.GetEnvironmentVariable("SUBIEKT_SQL_PASSWORD") ?? "",
+                Operator = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR") ?? "Szef",
+                OperatorPassword = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR_PASSWORD") ?? ""
             };
         }
     }

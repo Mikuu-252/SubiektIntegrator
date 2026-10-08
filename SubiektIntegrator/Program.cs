@@ -1,6 +1,6 @@
-﻿using InsERT;
-using SubiektIntegrator;
-using System;
+﻿using System;
+using System.Collections.Generic;
+using SubiektIntegrator.Configuration;
 
 namespace SubiektIntegrator
 {
@@ -14,19 +14,30 @@ namespace SubiektIntegrator
             EnvLoader.Load();
             var config = Config.LoadFromEnv();
 
-            Console.WriteLine("Łączenie z Subiekt.");
+            Console.WriteLine("INFO: Łączenie z Subiektem.");
 
             // Nawiązywanie połączenia z Subiekt
             using (var sfera = new ConnectManager())
             {
                 if (sfera.Connect(config))
                 {
-                    Console.WriteLine("SUCCESS: Połączono z Subiekt.");
-                    Console.WriteLine($"Nazwa podmiotu: {sfera.Subiekt.PodmiotNazwa}");
-                    Console.WriteLine($"Aktualny magazyn ID: {sfera.Subiekt.MagazynId}");
+                    Console.WriteLine("SUCCESS: Połączono z Subiektem.");
+                    Console.WriteLine($"INFO: Nazwa podmiotu: {sfera.Subiekt.PodmiotNazwa}");
 
-                    TowaryLista towar = sfera.Subiekt.Towary.Wybierz();
-                    towar.Wyswietl();
+                    int aktualnyMagazynId = Convert.ToInt32(sfera.Subiekt.MagazynId);
+
+                    Console.WriteLine($"INFO: Aktualny magazyn ID: {aktualnyMagazynId}");
+
+
+                    var productRepo = new ProductRepository(config);
+                    List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
+
+                    Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
+                    foreach (var product in products)
+                    {
+                        Console.WriteLine(product.fullProductInfo());
+                    }
+
                 }
                 else
                 {
