@@ -34,9 +34,18 @@ namespace SubiektIntegrator
                     using (Benchmark.Start("Pobieranie towarów z Subiekta GT"))
                     {
 
-                        List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
+                        //List<ProductDto> products = productRepo.GetProductsByIds(new List<int> { 1, 3, 6, 9, 10 }, aktualnyMagazynId);
+                        //Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
+                        //products.ToJson();
+                        
+                        Dictionary<int, string> productHashes = productRepo.GetAllProductHashes(aktualnyMagazynId);
+                        Console.WriteLine($"\nINFO: Pobrano {productHashes.Count} haszy towarów z Subiekta GT:\n");
 
-                        Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
+                        foreach(var kvp in productHashes)
+                        {
+                            Console.WriteLine($"ID: {kvp.Key}, Hash: {kvp.Value}");
+                        }
+
                         //foreach (var product in products)
                         //{
                         //    //Console.WriteLine(product.fullProductInfo());
@@ -45,12 +54,11 @@ namespace SubiektIntegrator
                         //    Console.WriteLine(productJson);
                         //}
 
-                        products.ToJson();
                     }
 
                     using (Benchmark.Start("Pobieranie towarów z Subiekta GT"))
                     {
-                        List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
+                        List<ProductDto> products = productRepo.GetProductsByIds(new List<int> { 1, 3, 6, 9, 10 }, aktualnyMagazynId);
 
                         Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
                         //foreach (var product in products)
