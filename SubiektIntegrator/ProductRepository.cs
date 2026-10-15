@@ -8,7 +8,8 @@ namespace SubiektIntegrator
 {
     internal class ProductRepository
     {
-        private readonly string _connectionString;
+        private readonly string ConnectionString;
+        public int PozycjaCennika { get; set; } = 2;
 
         public ProductRepository(Config config)
         {
@@ -22,7 +23,7 @@ namespace SubiektIntegrator
                 Password = config.SqlPassword
             };
 
-            _connectionString = builder.ConnectionString;
+            ConnectionString = builder.ConnectionString;
         }
 
         /// <summary>
@@ -30,19 +31,14 @@ namespace SubiektIntegrator
         /// </summary>
         /// <param name="magazynId">ID magazynu (domyślnie 1) do odczytania stanów magazynowych.</param>
         /// <param name="pozycjaCennika">Pozycja w cenniku (domyślnie 1)</param>
-        public List<ProductDto> GetAllProducts(int magazynId = 1, int pozycjaCennika = 1)
+        public List<ProductDto> GetAllProducts(int magazynId = 1)
         {
             var products = new List<ProductDto>();
 
-            if (pozycjaCennika < 1 || pozycjaCennika > 10)
+            if (PozycjaCennika < 1 || PozycjaCennika > 10)
             {
-                pozycjaCennika = 1;
+                PozycjaCennika = 1;
             }
-
-            string colNetto = $"tc_CenaNetto{pozycjaCennika}";
-            string colBrutto = $"tc_CenaBrutto{pozycjaCennika}";
-
-            string colWalutaNetto = $"tc_IdWaluta{pozycjaCennika}";
 
             // SQL
             string sqlQuery = $@"
@@ -60,10 +56,10 @@ namespace SubiektIntegrator
                         WHERE cht.cht_IdTowar = t.tw_Id
                     )                               AS Cechy,
                     z.zd_Zdjecie                    AS ZdjecieBytes,
-                    ISNULL(c.{colNetto}, 0)         AS CenaNetto,
-                    ISNULL(c.{colBrutto}, 0)        AS CenaBrutto,
+                    ISNULL(c.tc_CenaNetto{PozycjaCennika}, 0)         AS CenaNetto,
+                    ISNULL(c.tc_CenaBrutto{PozycjaCennika}, 0)        AS CenaBrutto,
                     ISNULL(v.vat_Stawka, 0)         AS StawkaVat,
-                    ISNULL(c.{colWalutaNetto}, 0)   AS Waluta,
+                    ISNULL(c.tc_IdWaluta{PozycjaCennika}, 0)   AS Waluta,
                     ISNULL(s.st_Stan, 0)            AS StanMagazynowy,
                     ISNULL(t.tw_Masa, 0)            AS Masa,
                     ISNULL(t.tw_Objetosc, 0)        AS Objetosc,
@@ -75,8 +71,7 @@ namespace SubiektIntegrator
                 LEFT JOIN tw_Stan s ON t.tw_Id = s.st_TowId AND s.st_MagId = @MagazynId
                 LEFT JOIN tw_ZdjecieTw z ON t.tw_Id = z.zd_IdTowar AND z.zd_Glowne = 1
                 WHERE t.tw_Zablokowany = 0 AND t.tw_Usuniety = 0 AND t.tw_SklepInternet = 1;";
-
-            using (var connection = new SqlConnection(_connectionString))
+            using (var connection = new SqlConnection(ConnectionString))
             using (var command = new SqlCommand(sqlQuery, connection))
             {
                 command.Parameters.AddWithValue("@MagazynId", magazynId);

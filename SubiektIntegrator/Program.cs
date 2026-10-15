@@ -30,18 +30,39 @@ namespace SubiektIntegrator
 
 
                     var productRepo = new ProductRepository(config);
-                    List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
 
-                    Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
-                    foreach (var product in products)
+                    using (Benchmark.Start("Pobieranie towarów z Subiekta GT"))
                     {
-                        //Console.WriteLine(product.fullProductInfo());
 
-                        string productJson = product.ToJson();
-                        Console.WriteLine(productJson);
+                        List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
+
+                        Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
+                        //foreach (var product in products)
+                        //{
+                        //    //Console.WriteLine(product.fullProductInfo());
+
+                        //    string productJson = product.ToJson();
+                        //    Console.WriteLine(productJson);
+                        //}
+
+                        products.ToJson();
                     }
 
-                    Console.WriteLine(products.ToJson());
+                    using (Benchmark.Start("Pobieranie towarów z Subiekta GT"))
+                    {
+                        List<ProductDto> products = productRepo.GetAllProducts(aktualnyMagazynId);
+
+                        Console.WriteLine($"\nINFO: Pobrano {products.Count} towarów z Subiekta GT:\n");
+                        //foreach (var product in products)
+                        //{
+                        //    //Console.WriteLine(product.fullProductInfo());
+
+                        //    string productJson = product.ToJson();
+                        //    Console.WriteLine(productJson);
+                        //}
+
+                        products.ToJson();
+                    }
                 }
                 else
                 {
