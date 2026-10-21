@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Text.Json;
+using System.Threading.Tasks;
+using System.IO;
 
 namespace SubiektIntegrator
 {
@@ -25,6 +27,22 @@ namespace SubiektIntegrator
         public static string ToJson(this IEnumerable<ProductDto> products)
         {
             return JsonSerializer.Serialize(products, Options);
+        }
+
+        /// <summary>
+        /// Serializuje słownik haszy do formatu JSON.
+        /// </summary>
+        public static string ToJson(this Dictionary<int, string> hashes)
+        {
+            return JsonSerializer.Serialize(hashes, Options);
+        }
+
+        /// <summary>
+        /// Deserializuje odpowiedź ze strumienia HTTP na wskazany typ.
+        /// </summary>
+        public static async Task<T> FromJsonAsync<T>(this Stream stream)
+        {
+            return await JsonSerializer.DeserializeAsync<T>(stream, Options);
         }
     }
 }
