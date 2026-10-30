@@ -37,7 +37,7 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano hasze z Subiekta. Długość żądania: {jsonBody.Length} znaków.");
-                    Console.WriteLine(jsonBody);
+                    //Console.WriteLine(jsonBody);
 
                     var changedIds = new List<int> {};
                     changedIds.AddRange(Enumerable.Range(50, 101));
@@ -60,7 +60,7 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano paczkę produktów do zapisu! Rozmiar: {jsonBody.Length} znaków.");
-                    Console.WriteLine(jsonBody);
+                    //Console.WriteLine(jsonBody);
                     string responseJson = "{\"status\": \"success\"}";
                     byte[] buffer = Encoding.UTF8.GetBytes(responseJson);
                     response.ContentType = "application/json";

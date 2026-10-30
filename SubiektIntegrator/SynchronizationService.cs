@@ -10,11 +10,13 @@ namespace SubiektIntegrator
     {
         private readonly ProductRepository Repository;
         private readonly ApiClient ApiClient;
+        private readonly int BatchSize;
 
-        public SynchronizationService(ProductRepository repository, ApiClient apiClient)
+        public SynchronizationService(ProductRepository repository, ApiClient apiClient, int batchSize)
         {
             Repository = repository ?? throw new ArgumentNullException(nameof(repository));
             ApiClient = apiClient ?? throw new ArgumentNullException(nameof(apiClient));
+            BatchSize = batchSize > 0 ? batchSize : throw new ArgumentOutOfRangeException(nameof(batchSize), "Batch size must be greater than zero.");
         }
 
         /// <summary>
@@ -40,9 +42,9 @@ namespace SubiektIntegrator
 
 
             int batchNumber = 1;
-            for (int i = 0; i < changedIds.Count; i += 10)
+            for (int i = 0; i < changedIds.Count; i += BatchSize)
             {
-                var batchIds = changedIds.Skip(i).Take(10).ToList();
+                var batchIds = changedIds.Skip(i).Take(BatchSize).ToList();
 
                 Console.WriteLine($"SYNC: Przetwarzanie paczki {batchNumber}: pobieranie {batchIds.Count} produktów z SQL.");
 

@@ -12,6 +12,9 @@ namespace SubiektIntegrator.Configuration
         public string SqlPassword { get; set; } = "";
         public string Operator { get; set; } = "Szef";
         public string OperatorPassword { get; set; } = "";
+        public string ApiBaseUrl { get; set; } = "http://localhost:8080/api";
+        public int SyncTimeout { get; set; } = 60*60*24;
+        public int BatchSize { get; set; } = 500;
 
         /// <summary>
         /// Tworzy konfigurację pobierając zmienne środowiskowe
@@ -25,7 +28,10 @@ namespace SubiektIntegrator.Configuration
                 SqlUser = Environment.GetEnvironmentVariable("SUBIEKT_SQL_USER") ?? "sa",
                 SqlPassword = Environment.GetEnvironmentVariable("SUBIEKT_SQL_PASSWORD") ?? "",
                 Operator = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR") ?? "Szef",
-                OperatorPassword = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR_PASSWORD") ?? ""
+                OperatorPassword = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR_PASSWORD") ?? "",
+                ApiBaseUrl = Environment.GetEnvironmentVariable("API_BASE_URL") ?? "http://localhost:8080/api",
+                SyncTimeout = int.TryParse(Environment.GetEnvironmentVariable("SYNC_TIMEOUT"), out int timeout) ? timeout : 60 * 60 * 24,
+                BatchSize = int.TryParse(Environment.GetEnvironmentVariable("BATCH_SIZE"), out int batchSize) ? batchSize : 500
             };
         }
     }
@@ -69,7 +75,7 @@ namespace SubiektIntegrator.Configuration
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[BŁĄD SFERY] Nie udało się połączyć: {ex.Message}");
+                Console.WriteLine($"FAIL: Nie udało się połączyć: {ex.Message}");
                 Cleanup();
                 return false;
             }

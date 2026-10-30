@@ -21,18 +21,36 @@ namespace SubiektIntegrator
         /// </summary>
         public async Task<List<int>> CheckDeltasAsync(Dictionary<int, string> localHashes)
         {
-            // Wysłanie POST z haszami w formacie JSON
-            string jsonContent = localHashes.ToJson();
-            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            try
+            {
+                // Wysłanie POST z haszami w formacie JSON
+                string jsonContent = localHashes.ToJson();
+                var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            // Odbiór listy ID zwróconej przez klienta
-            var response = await HttpClient.PostAsync("api/products/check-deltas", content);
-            response.EnsureSuccessStatusCode();
+                // Odbiór listy ID zwróconej przez klienta
+                var response = await HttpClient.PostAsync("api/products/check-deltas", content);
 
-            var responseStream = await response.Content.ReadAsStreamAsync();
-            var changedIds = await responseStream.FromJsonAsync<List<int>>();
+                if (!response.IsSuccessStatusCode)
+                {
+                    Console.WriteLine($"FAIL: Backend zwrócił błąd: {(int)response.StatusCode} ({response.ReasonPhrase})");
+                    return new List<int>();
+                }
 
-            return changedIds ?? new List<int>();
+                var responseStream = await response.Content.ReadAsStreamAsync();
+                var changedIds = await responseStream.FromJsonAsync<List<int>>();
+
+                return changedIds ?? new List<int>();
+            }
+            catch (HttpRequestException ex)
+            {
+                Console.WriteLine($"FAIL: Nie udało się połączyć z backendem Api: {ex.Message}");
+                return new List<int>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"FAIL: {ex.Message}");
+                return new List<int>();
+            }
         }
 
         /// <summary>
