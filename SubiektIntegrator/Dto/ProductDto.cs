@@ -20,6 +20,7 @@ namespace SubiektIntegrator
         public decimal Masa { get; set; }
         public decimal Objetosc { get; set; }
         public string JednostkaMiary { get; set; }
+        public string Checksum { get; set; }
 
 
         public override string ToString()

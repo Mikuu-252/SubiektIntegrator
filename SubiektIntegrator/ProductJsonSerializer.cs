@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using SubiektIntegrator.Dto;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
-using System.IO;
 
 namespace SubiektIntegrator
 {
@@ -43,6 +44,14 @@ namespace SubiektIntegrator
         public static async Task<T> FromJsonAsync<T>(this Stream stream)
         {
             return await JsonSerializer.DeserializeAsync<T>(stream, Options);
+        }
+
+        /// <summary>
+        /// Serializuje obiekt żądania DeltaCheck do formatu JSON.
+        /// </summary>
+        public static string ToJson(this DeltaCheckRequestDto request)
+        {
+            return JsonSerializer.Serialize(request, Options);
         }
     }
 }

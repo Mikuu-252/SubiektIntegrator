@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SubiektIntegrator.Dto;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -23,12 +24,23 @@ namespace SubiektIntegrator
         {
             try
             {
+                var requestDto = new DeltaCheckRequestDto
+                {
+                    Products = localHashes.Select(h => new ProductHashDto
+                    {
+                        SubiektId = h.Key,
+                        Checksum = h.Value
+                    }).ToList()
+                };
+
                 // Wysłanie POST z haszami w formacie JSON
-                string jsonContent = localHashes.ToJson();
+                string jsonContent = requestDto.ToJson();
                 var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
                 // Odbiór listy ID zwróconej przez klienta
-                var response = await HttpClient.PostAsync("api/products/check-deltas", content);
+                var response = await HttpClient.PostAsync("api/sync/products/check-deltas", content);
+
+                string rawJsonResponse = await response.Content.ReadAsStringAsync();
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -37,9 +49,9 @@ namespace SubiektIntegrator
                 }
 
                 var responseStream = await response.Content.ReadAsStreamAsync();
-                var changedIds = await responseStream.FromJsonAsync<List<int>>();
+                var responseObj = await responseStream.FromJsonAsync<DeltaCheckResponseDto>();
 
-                return changedIds ?? new List<int>();
+                return responseObj?.OutdatedIds ?? new List<int>();
             }
             catch (HttpRequestException ex)
             {
@@ -61,7 +73,7 @@ namespace SubiektIntegrator
             string jsonContent = productsBatch.ToJson();
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            var response = await HttpClient.PostAsync("api/products/sync-batch", content);
+            var response = await HttpClient.PostAsync("api/sync/products/sync-batch", content);
             response.EnsureSuccessStatusCode();
         }
     }

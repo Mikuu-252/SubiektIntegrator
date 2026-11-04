@@ -62,7 +62,28 @@ namespace SubiektIntegrator
                     ISNULL(s.st_Stan, 0)            AS StanMagazynowy,
                     ISNULL(t.tw_Masa, 0)            AS Masa,
                     ISNULL(t.tw_Objetosc, 0)        AS Objetosc,
-                    ISNULL(t.tw_JednMiary, '')      AS JednostkaMiary
+                    ISNULL(t.tw_JednMiary, '')      AS JednostkaMiary,
+                    LOWER(CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 
+                        ISNULL(t.tw_Symbol, '') + '|' +
+                        ISNULL(t.tw_Nazwa, '') + '|' +
+                        ISNULL(t.tw_Opis, '') + '|' +
+                        ISNULL(CAST(t.tw_Charakter AS VARCHAR(MAX)), '') + '|' +
+                        ISNULL(g.grt_Nazwa, '') + '|' +
+                        ISNULL((
+                            SELECT STRING_AGG(CAST(cht.cht_IdCecha AS VARCHAR(10)), ',')
+                            FROM tw_CechaTw cht
+                            WHERE cht.cht_IdTowar = t.tw_Id
+                        ), '') + '|' +
+                        ISNULL(CAST(z.zd_Id AS VARCHAR(20)), '0') + '|' +
+                        ISNULL(CAST(c.tc_CenaNetto{PozycjaCennika} AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(c.tc_CenaBrutto{PozycjaCennika} AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(v.vat_Stawka AS VARCHAR(20)), '0') + '|' +
+                        ISNULL(CAST(c.tc_IdWaluta{PozycjaCennika} AS VARCHAR(10)), '0') + '|' +
+                        ISNULL(CAST(s.st_Stan AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(t.tw_Masa AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(t.tw_Objetosc AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(t.tw_JednMiary, '')
+                    ), 2)) AS RowHash
                 FROM tw__Towar t
                 LEFT JOIN sl_GrupaTw g ON t.tw_IdGrupa = g.grt_Id
                 LEFT JOIN sl_StawkaVAT v ON t.tw_IdVatSp = v.vat_Id
@@ -131,7 +152,28 @@ namespace SubiektIntegrator
                     ISNULL(s.st_Stan, 0)            AS StanMagazynowy,
                     ISNULL(t.tw_Masa, 0)            AS Masa,
                     ISNULL(t.tw_Objetosc, 0)        AS Objetosc,
-                    ISNULL(t.tw_JednMiary, '')      AS JednostkaMiary
+                    ISNULL(t.tw_JednMiary, '')      AS JednostkaMiary,
+                    LOWER(CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 
+                        ISNULL(t.tw_Symbol, '') + '|' +
+                        ISNULL(t.tw_Nazwa, '') + '|' +
+                        ISNULL(t.tw_Opis, '') + '|' +
+                        ISNULL(CAST(t.tw_Charakter AS VARCHAR(MAX)), '') + '|' +
+                        ISNULL(g.grt_Nazwa, '') + '|' +
+                        ISNULL((
+                            SELECT STRING_AGG(CAST(cht.cht_IdCecha AS VARCHAR(10)), ',')
+                            FROM tw_CechaTw cht
+                            WHERE cht.cht_IdTowar = t.tw_Id
+                        ), '') + '|' +
+                        ISNULL(CAST(z.zd_Id AS VARCHAR(20)), '0') + '|' +
+                        ISNULL(CAST(c.tc_CenaNetto{PozycjaCennika} AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(c.tc_CenaBrutto{PozycjaCennika} AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(v.vat_Stawka AS VARCHAR(20)), '0') + '|' +
+                        ISNULL(CAST(c.tc_IdWaluta{PozycjaCennika} AS VARCHAR(10)), '0') + '|' +
+                        ISNULL(CAST(s.st_Stan AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(t.tw_Masa AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(CAST(t.tw_Objetosc AS VARCHAR(30)), '0') + '|' +
+                        ISNULL(t.tw_JednMiary, '')
+                    ), 2)) AS RowHash
                 FROM tw__Towar t
                 LEFT JOIN sl_GrupaTw g ON t.tw_IdGrupa = g.grt_Id
                 LEFT JOIN sl_StawkaVAT v ON t.tw_IdVatSp = v.vat_Id
@@ -247,8 +289,8 @@ namespace SubiektIntegrator
                 Objetosc = Convert.ToDecimal(reader["Objetosc"]),
                 JednostkaMiary = reader["JednostkaMiary"]?.ToString() ?? string.Empty,
                 Cechy = ParseCechy(reader["Cechy"]),
-                Zdjecie = GetBase64Image(reader["ZdjecieBytes"])
-
+                Zdjecie = GetBase64Image(reader["ZdjecieBytes"]),
+                Checksum = reader["RowHash"]?.ToString() ?? string.Empty,
             };
 
             return product;
