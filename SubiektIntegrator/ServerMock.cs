@@ -28,7 +28,7 @@ namespace SubiektIntegrator
 
                 Console.WriteLine($"\nSERVERMOCK: Otrzymano żądanie: {request.HttpMethod} {request.Url.AbsolutePath}");
 
-                if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/products/check-deltas")
+                if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/sync/products/check-deltas")
                 {
                     string jsonBody;
                     using (var reader = new StreamReader(request.InputStream, request.ContentEncoding))
@@ -37,10 +37,10 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano hasze z Subiekta. Długość żądania: {jsonBody.Length} znaków.");
-                    //Console.WriteLine(jsonBody);
+                    Console.WriteLine(jsonBody);
 
                     var changedIds = new List<int> {};
-                    changedIds.AddRange(Enumerable.Range(50, 101));
+                    changedIds.AddRange(Enumerable.Range(1, 2));
                     string responseJson = JsonSerializer.Serialize(changedIds);
 
                     byte[] buffer = Encoding.UTF8.GetBytes(responseJson);
@@ -51,7 +51,7 @@ namespace SubiektIntegrator
 
                     Console.WriteLine("SERVERMOCK: Odesłano listę zmienionych ID: [1, 3]");
                 }
-                else if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/products/sync-batch")
+                else if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/sync/products/sync-batch")
                 {
                     string jsonBody;
                     using (var reader = new StreamReader(request.InputStream, request.ContentEncoding))
@@ -60,7 +60,7 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano paczkę produktów do zapisu! Rozmiar: {jsonBody.Length} znaków.");
-                    //Console.WriteLine(jsonBody);
+                    Console.WriteLine(jsonBody);
                     string responseJson = "{\"status\": \"success\"}";
                     byte[] buffer = Encoding.UTF8.GetBytes(responseJson);
                     response.ContentType = "application/json";

@@ -99,8 +99,11 @@
     <Compile Include="ApiClient.cs" />
     <Compile Include="Benchmark.cs" />
     <Compile Include="ConnectManager.cs" />
+    <Compile Include="Dto\DeltaCheckRequestDto.cs" />
+    <Compile Include="Dto\DeltaCheckResponseDto.cs" />
+    <Compile Include="Dto\ProductHashDto.cs" />
     <Compile Include="EnvLoader.cs" />
-    <Compile Include="ProductDto.cs" />
+    <Compile Include="Dto\ProductDto.cs" />
     <Compile Include="ProductJsonSerializer.cs" />
     <Compile Include="ProductRepository.cs" />
     <Compile Include="Program.cs" />
