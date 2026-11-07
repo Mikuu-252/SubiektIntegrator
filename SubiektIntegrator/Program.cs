@@ -29,6 +29,10 @@ namespace SubiektIntegrator
                 Console.WriteLine("ERROR: Nie znaleziono konfiguracji rozmiaru batcha. Sprawdź plik .env.");
                 return;
             }
+            if (config.ListenPort == 5000)
+            {
+                Console.WriteLine("INFO: Brak ustawionego portu w pliku .env. Domyślny port: 5000.");
+            }
 
             if (config.ApiBaseUrl == "http://localhost:8080")
             {
@@ -38,7 +42,7 @@ namespace SubiektIntegrator
             }
 
             var agentHost = new SyncAgent(config);
-            agentHost.Start(listenPort: 5000);
+            agentHost.Start(listenPort: config.ListenPort);
 
             Console.WriteLine("\nINFO: Agent działa w tle. Wciśnij [Enter], aby zamknąć aplikację.");
             Console.ReadKey();

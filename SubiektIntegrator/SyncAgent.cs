@@ -56,16 +56,26 @@ namespace SubiektIntegrator
             }, null, dueTime, period);
 
             // Konfiguracja nasłuchu HTTP
-            HttpListener = new HttpListener();
-            HttpListener.Prefixes.Add($"http://+:{listenPort}/");
-            HttpListener.Start();
+            try
+            {
+                HttpListener = new HttpListener();
+                HttpListener.Prefixes.Add($"http://+:{listenPort}/");
+                HttpListener.Start();
 
-            // Uruchomienie nasłuchu w osobnym wątku tła
-            Task.Run(() => ListenForManualTriggersAsync());
+                // Uruchomienie nasłuchu w osobnym wątku tła
+                Task.Run(() => ListenForManualTriggersAsync());
 
-            Console.WriteLine($"SUCCESS: Usługa działa.");
-            Console.WriteLine($"INFO: Harmonogram: co {IntervalSeconds} sekund.");
-            Console.WriteLine($"INFO: Ręczny endpoint: http://+:{listenPort}/api/sync/products/trigger");
+                Console.WriteLine($"SUCCESS: Usługa działa.");
+                Console.WriteLine($"INFO: Harmonogram: co {IntervalSeconds} sekund.");
+                Console.WriteLine($"INFO: Ręczny endpoint: http://+:{listenPort}/api/sync/products/trigger");
+            }
+            catch (HttpListenerException ex)
+            {
+                Console.WriteLine($"FAIL: Nie udało się uruchomić nasłuchu HTTP na porcie {listenPort}. Sprawdź, czy port jest wolny i czy masz uprawnienia. Szczegóły: {ex.Message}");
+                Console.WriteLine("HINT: Aby uruchomić nasłuch na porcie < 1024, uruchom aplikację jako administrator lub poleceniem.");
+                Console.WriteLine($"HINT: netsh http add urlacl url=http://+:{listenPort}/ user=<User>  ");
+                Stop();
+            }
         }
 
         /// <summary>
@@ -196,9 +206,24 @@ namespace SubiektIntegrator
         public void Stop()
         {
             IsRunning = false;
-            CronTimer?.Change(Timeout.Infinite, Timeout.Infinite);
-            CronTimer?.Dispose();
-            HttpListener?.Stop();
+            try
+            {
+                CronTimer?.Change(Timeout.Infinite, Timeout.Infinite);
+                CronTimer?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"FAIL: Błąd podczas zatrzymywania harmonogramu: {ex.Message}");
+            }
+
+            try
+            {
+                HttpListener?.Stop();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"FAIL: Błąd podczas zatrzymywania nasłuchu HTTP: {ex.Message}");
+            }
         }
     }
 }

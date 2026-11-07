@@ -15,6 +15,7 @@ namespace SubiektIntegrator.Configuration
         public string ApiBaseUrl { get; set; } = "http://localhost:8080/api";
         public int SyncTimeout { get; set; } = 60 * 60 * 24;
         public int BatchSize { get; set; } = 500;
+        public int ListenPort { get; set; } = 5000;
 
         /// <summary>
         /// Tworzy konfigurację pobierając zmienne środowiskowe
@@ -31,7 +32,8 @@ namespace SubiektIntegrator.Configuration
                 OperatorPassword = Environment.GetEnvironmentVariable("SUBIEKT_OPERATOR_PASSWORD") ?? "",
                 ApiBaseUrl = Environment.GetEnvironmentVariable("API_BASE_URL") ?? "http://localhost:8080/api",
                 SyncTimeout = int.TryParse(Environment.GetEnvironmentVariable("SYNC_TIMEOUT"), out int timeout) ? timeout : 60 * 60 * 24,
-                BatchSize = int.TryParse(Environment.GetEnvironmentVariable("BATCH_SIZE"), out int batchSize) ? batchSize : 500
+                BatchSize = int.TryParse(Environment.GetEnvironmentVariable("BATCH_SIZE"), out int batchSize) ? batchSize : 500,
+                ListenPort = int.TryParse(Environment.GetEnvironmentVariable("LISTEN_PORT"), out int listenPort) ? listenPort : 5000
             };
         }
     }
