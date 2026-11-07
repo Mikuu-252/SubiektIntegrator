@@ -1,8 +1,5 @@
-﻿using InsERT;
-using SubiektIntegrator.Configuration;
+﻿using SubiektIntegrator.Configuration;
 using System;
-using System.Collections.Generic;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace SubiektIntegrator

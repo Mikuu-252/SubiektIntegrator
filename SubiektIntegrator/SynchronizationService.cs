@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SubiektIntegrator
@@ -38,7 +36,8 @@ namespace SubiektIntegrator
             {
                 Console.WriteLine("SYNC: Wszystkie dane są aktualne. Brak zmian.");
                 return;
-            } else Console.WriteLine($"SYNC: Do zsynchronizowania: {changedIds.Count} produktów.");
+            }
+            else Console.WriteLine($"SYNC: Do zsynchronizowania: {changedIds.Count} produktów.");
 
 
             int batchNumber = 1;

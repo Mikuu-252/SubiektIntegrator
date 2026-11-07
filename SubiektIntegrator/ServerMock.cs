@@ -39,7 +39,7 @@ namespace SubiektIntegrator
                     Console.WriteLine($"SERVERMOCK: Otrzymano hasze z Subiekta. Długość żądania: {jsonBody.Length} znaków.");
                     Console.WriteLine(jsonBody);
 
-                    var changedIds = new List<int> {};
+                    var changedIds = new List<int> { };
                     changedIds.AddRange(Enumerable.Range(1, 2));
                     string responseJson = JsonSerializer.Serialize(changedIds);
 

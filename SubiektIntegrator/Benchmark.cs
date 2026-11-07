@@ -9,7 +9,7 @@ namespace SubiektIntegrator
         private readonly string Name;
         private readonly Stopwatch sw;
         private readonly long BytesBefore;
-            
+
         public Benchmark(string name)
         {
             Name = name;

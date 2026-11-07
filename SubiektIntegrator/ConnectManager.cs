@@ -1,6 +1,6 @@
-﻿using System;
+﻿using InsERT;
+using System;
 using System.Runtime.InteropServices;
-using InsERT;
 
 namespace SubiektIntegrator.Configuration
 {
@@ -13,7 +13,7 @@ namespace SubiektIntegrator.Configuration
         public string Operator { get; set; } = "Szef";
         public string OperatorPassword { get; set; } = "";
         public string ApiBaseUrl { get; set; } = "http://localhost:8080/api";
-        public int SyncTimeout { get; set; } = 60*60*24;
+        public int SyncTimeout { get; set; } = 60 * 60 * 24;
         public int BatchSize { get; set; } = 500;
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace SubiektIntegrator.Configuration
                 _gt.Operator = config.Operator;
                 _gt.OperatorHaslo = _Dodatki.Szyfruj(config.OperatorPassword);
 
-                
+
                 // Nawiązywanie połączenia
                 _subiekt = (Subiekt)_gt.Uruchom(
                     (int)UruchomEnum.gtaUruchom

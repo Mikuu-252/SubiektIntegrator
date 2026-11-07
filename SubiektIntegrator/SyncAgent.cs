@@ -2,7 +2,6 @@
 using System;
 using System.Net;
 using System.Net.Http;
-using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -97,7 +96,7 @@ namespace SubiektIntegrator
                             var httpClient = new HttpClient { BaseAddress = new Uri(ApiUrl) };
                             var apiClient = new ApiClient(httpClient);
 
-                            var syncService = new   SynchronizationService(productRepo, apiClient, Config.BatchSize);
+                            var syncService = new SynchronizationService(productRepo, apiClient, Config.BatchSize);
 
                             using (Benchmark.Start("Cykl synchronizacji"))
                             {
