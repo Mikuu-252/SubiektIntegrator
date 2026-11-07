@@ -2,6 +2,7 @@
 using System;
 using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -57,7 +58,7 @@ namespace SubiektIntegrator
 
             // Konfiguracja nasłuchu HTTP
             HttpListener = new HttpListener();
-            HttpListener.Prefixes.Add($"http://127.0.0.1:{listenPort}/");
+            HttpListener.Prefixes.Add($"http://+:{listenPort}/");
             HttpListener.Start();
 
             // Uruchomienie nasłuchu w osobnym wątku tła
@@ -65,7 +66,7 @@ namespace SubiektIntegrator
 
             Console.WriteLine($"SUCCESS: Usługa działa.");
             Console.WriteLine($"INFO: Harmonogram: co {IntervalSeconds} sekund.");
-            Console.WriteLine($"INFO: Ręczny endpoint: http://127.0.0.1:{listenPort}/api/sync/trigger");
+            Console.WriteLine($"INFO: Ręczny endpoint: http://+:{listenPort}/api/sync/products/trigger");
         }
 
         /// <summary>
@@ -140,7 +141,7 @@ namespace SubiektIntegrator
                     var request = context.Request;
                     var response = context.Response;
 
-                    if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/sync/trigger")
+                    if (request.HttpMethod == "POST" && request.Url.AbsolutePath == "/api/sync/products/trigger")
                     {
                         if (IsSyncLock)
                         {
