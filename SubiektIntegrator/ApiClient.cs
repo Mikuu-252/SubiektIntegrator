@@ -12,9 +12,14 @@ namespace SubiektIntegrator
     {
         private readonly HttpClient HttpClient;
 
-        public ApiClient(HttpClient httpClient)
+        public ApiClient(HttpClient httpClient, string apiKey)
         {
             HttpClient = httpClient;
+
+            if (!string.IsNullOrEmpty(apiKey) && !HttpClient.DefaultRequestHeaders.Contains("X-API-KEY"))
+            {
+                HttpClient.DefaultRequestHeaders.Add("X-API-KEY", apiKey);
+            }
         }
 
         /// <summary>

@@ -104,7 +104,7 @@ namespace SubiektIntegrator
                             // Adres docelowy  z konfiguracji lub domyślny pod mocka
                             string ApiUrl = Config.ApiBaseUrl;
                             var httpClient = new HttpClient { BaseAddress = new Uri(ApiUrl) };
-                            var apiClient = new ApiClient(httpClient);
+                            var apiClient = new ApiClient(httpClient, Config.SyncApiKey);
 
                             var syncService = new SynchronizationService(productRepo, apiClient, Config.BatchSize);
 
