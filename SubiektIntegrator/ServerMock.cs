@@ -6,6 +6,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using SubiektIntegrator.Dto;
 
 namespace SubiektIntegrator
 {
@@ -37,11 +38,14 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano hasze z Subiekta. Długość żądania: {jsonBody.Length} znaków.");
-                    Console.WriteLine(jsonBody);
+                    //Console.WriteLine(jsonBody);
 
-                    var changedIds = new List<int> { };
-                    changedIds.AddRange(Enumerable.Range(1, 2));
-                    string responseJson = JsonSerializer.Serialize(changedIds);
+                    var changedIds = new List<int> { 1, 3 };
+                    var responseDto = new DeltaCheckResponseDto
+                    {
+                        OutdatedIds = changedIds
+                    };
+                    string responseJson = JsonSerializer.Serialize(responseDto);
 
                     byte[] buffer = Encoding.UTF8.GetBytes(responseJson);
                     response.ContentType = "application/json";
@@ -60,7 +64,7 @@ namespace SubiektIntegrator
                     }
 
                     Console.WriteLine($"SERVERMOCK: Otrzymano paczkę produktów do zapisu! Rozmiar: {jsonBody.Length} znaków.");
-                    Console.WriteLine(jsonBody);
+                    //Console.WriteLine(jsonBody);
                     string responseJson = "{\"status\": \"success\"}";
                     byte[] buffer = Encoding.UTF8.GetBytes(responseJson);
                     response.ContentType = "application/json";
